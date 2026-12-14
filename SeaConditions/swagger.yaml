@@ -1,52 +1,160 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SeaConditions: 
-      $ref: "https://smart-data-models.github.io/dataModel.Weather/SeaConditions/model.yaml#/SeaConditions"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Weather/SeaConditions/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised geographic description of sea conditions
   title: SeaConditions
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SeaConditions
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Weather/SeaConditions/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Weather/SeaConditions/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised geographic description of sea conditions
+  version: 0.0.1
+externalDocs:
+  description: SeaConditions data model
+  url: https://github.com/smart-data-models/dataModel.Weather/tree/master/SeaConditions
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSeaConditionsEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SeaConditions
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SeaConditions'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Weather/SeaConditions/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SeaCondition:SeaCondition-PlayaLevante-Benidorm-123456
+                    type: SeaConditions
+                    address:
+                      addressCountry: ES
+                      addressLocality: Benidorm
+                    dataProvider: Water-sensor-12345
+                    dateObserved: '2021-02-20T06:45:00Z'
+                    description: Información del estado del mar en la playa Levante
+                    location:
+                      coordinates:
+                      - -8.768460000000001
+                      - 42.60214472222222
+                      type: Point
+                    name: Mar en la Playa Levante
+                    pH: 8.5
+                    salinity: 35
+                    surfaceTemperature: 14.7
+                    waveHeight: 0.05
+                    waveLevel: 1
+                    wavePeriod: 1.5
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Weather/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Weather/SeaConditions/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SeaCondition:SeaCondition-PlayaLevante-Benidorm-123456
+                    type: SeaConditions
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: ''
+                        addressLocality: Benidorm
+                        addressRegion: Valencia
+                        addressCountry: ES
+                        postalCode: ''
+                        postOfficeBoxNumber: ''
+                    alternateName:
+                      type: Property
+                      value: Playa Levante
+                    areaServed:
+                      type: Property
+                      value: ''
+                    dataProvider:
+                      type: Property
+                      value: Water-sensor-12345
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-20T06:45:00Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-20T06:45:00Z'
+                    dateObserved:
+                      type: Property
+                      value: '2021-02-20T06:45:00Z'
+                    description:
+                      type: Property
+                      value: Información del estado del mar en la playa Levante
+                    location:
+                      type: Property
+                      value:
+                        type: Point
+                        coordinates:
+                        - -8.768460000000001
+                        - 42.60214472222222
+                    name:
+                      type: Property
+                      value: Mar en la Playa Levante
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:SeaConditions:items:JVPZ:12516420
+                      - urn:ngsi-ld:SeaConditions:items:XVAE:29040891
+                    pH:
+                      type: Property
+                      value: 8.5
+                    salinity:
+                      type: Property
+                      value: 35
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:SeaConditions:items:KFKA:73977455
+                      - urn:ngsi-ld:SeaConditions:items:GPZI:53207694
+                    source:
+                      type: Property
+                      value: ''
+                    surfaceTemperature:
+                      type: Property
+                      value: 14.7
+                    waveHeight:
+                      type: Property
+                      value: 0.05
+                    waveLevel:
+                      type: Property
+                      value: 1
+                    wavePeriod:
+                      type: Property
+                      value: 1.5
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Weather/master/context.jsonld
+components:
+  schemas:
+    SeaConditions:
+      $ref: https://smart-data-models.github.io/dataModel.Weather/SeaConditions/model.yaml#/SeaConditions
