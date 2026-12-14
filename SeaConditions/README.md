@@ -7,7 +7,7 @@ Version: 0.0.1
 This entity contains a harmonised geographic description of sea conditions
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Weather/SeaConditions/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Weather/SeaConditions/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Weather/blob/master/SeaConditions/doc/spec.md)
 
