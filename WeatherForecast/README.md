@@ -7,7 +7,7 @@ Version: 0.0.3
 A harmonised description of a Weather Forecast
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Weather/WeatherForecast/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Weather/WeatherForecast/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Weather/blob/master/WeatherForecast/doc/spec.md)
 
